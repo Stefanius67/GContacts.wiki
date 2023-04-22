@@ -11,8 +11,7 @@ the desired Google account with the needed scope is required.
    - needs to give consent to the requested scope
 4. User authentictes and gices consent.
 5. After a successfull login and consent, the browser is redirected to the configured *redirect-URI*
-   of your web application and pass an authentication code. **(if the redirect URI is not available, 
-   the authentication failes and the generated authentication code is invalid!)**.
+   of your web application and pass an authentication code.
 6. The web application sends a HTTP request to the *google token URI* usinf the received code, the 
    *client-ID* **and** the *client-secret* to fetch access- and refresh token.
 7. On success, the web application get the tokens and save both.
@@ -29,7 +28,12 @@ At least 2 PHP fiels are needed to realize this login:
 **Prerequistes is an existing OAuth client configuration in the `secrets/google_secrets.json` file**  
 **See [Create a google project](./Create-a-google-project-at-google-console) for mor information**
 
-### Build the auth-URI
+After the user has logged in and gave consent to acces the requested scope, the 
+configured redirect-URI for the used OAuth-client is called and the the auth code is
+passed in the URI param. **If the configured redirect URI is not available, the authentication 
+failes and the generated authentication code is invalid!**.
+
+### Build the auth-URI and redirect
 ```php
 $oSecrets = new GSecrets();
 $oClient = new GClient();
@@ -49,4 +53,20 @@ header('Location: ' . filter_var($strAuthURL, FILTER_SANITIZE_URL));
 >
 > **In any case, it should be ensured that this file cannot be accessed from outside, since it 
 > contains the client secret in addition to the IDs and URIs, which is required to query the tokens.**
+
+### Receive auth code and request tokens
+```php
+$oSecrets = new GSecrets();
+$oClient = new GClient();
+$oClient->setOAuthClient($oSecrets->getOAuthClient());
+if ($oClient->fetchTokens($_GET['code'])) {
+    $oSecrets->saveRefreshToken($oClient->getRefreshToken());
+    $oSecrets->saveAccessToken($oClient->getAccessToken());
+    header('Location: ./ContactList.php');
+}
+```
+> **Note:**  
+> After the tokens has been received and saved, the application can start at his entry point.  
+> In the example the contact list is displayed.
+
 
