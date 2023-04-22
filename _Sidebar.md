@@ -1,7 +1,7 @@
 
   * [Home](./Home)
-    * [Create a google project at google console](./Create-a-google-project-at-google-console)
-    * [Login to the desired Google account](./Login-to-the-desired-Google-account)
+    * [Create a google project](./Create-a-google-project-at-google-console)
+    * [Login to the Google account](./Login-to-the-desired-Google-account)
   * [GContacts Reference](./Class--Reference)
     * \SKien\Google
       * Classes
