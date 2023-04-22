@@ -20,3 +20,31 @@ the desired Google account with the needed scope is required.
 9. After the access token has expired, the web application can send a request for a new access token 
    using the refresh token (or can simply perform a new login - which will certainly annoy the user...).
 10. The application can decide (or ask the user...), how long the refresh-token is saved (keeped loggin until...).
+
+## Implementation using this package
+At least 2 PHP fiels are needed to realize this login:
+1. Build the auth-URI and redirect to
+2. The configured redirect-URI to receive the auth-code
+
+**Prerequistes is an existing OAuth client configuration in `secrets/google_secrets.json`**
+### Build the auth-URI
+```php
+$oSecrets = new GSecrets();
+$oClient = new GClient();
+$oClient->setOAuthClient($oSecrets->getOAuthClient());
+$oClient->addScope(GContacts::CONTACTS);
+$oClient->addScope(GContacts::CONTACTS_OTHER_READONLY);
+
+$strAuthURL = $oClient->buildAuthURL();
+
+header('Location: ' . filter_var($strAuthURL, FILTER_SANITIZE_URL));
+```
+> **Note:**  
+> If the OAuth client configuration is available on another location and/or in another file than
+> `secrets/google_secrets.json`, use the `setSecretsPath()`and `setSecretsFilename()` methods of
+> the `GSecrets()` class.
+>
+>
+> **In any case, it should be ensured that this file cannot be accessed from outside, since it 
+> contains the client secret in addition to the IDs and URIs, which is required to query the tokens.**
+
