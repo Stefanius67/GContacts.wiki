@@ -16,7 +16,7 @@ Full name:     **\SKien\Google\GSecrets**
 >   the tokens from the files created after the oauth-login has called the
 >   redirectURI.
 >
-> **For of security issues DO NOT USE THIS MODE for public environments!!! **
+> **For of security issues DO NOT USE THIS MODE for public environments!!!**
 
 
 
