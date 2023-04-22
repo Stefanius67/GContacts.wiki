@@ -42,8 +42,7 @@ Full name:     **\SKien\Google\GContact**
 |<a name="pf_phone_numbers">`PF_PHONE_NUMBERS`|Array containing all of the person's phone numbers|
 |<a name="pf_photos">`PF_PHOTOS`|Array with the person's photos. Pictures shown next to the person's name|
 |<a name="pf_relations">`PF_RELATIONS`|Array with the person's relations to another person.|
-|<a name="pf_sip_addresses">`PF_SIP_ADDRESSES`|Array with a person's SIP addresses. Session Initial Protocol addresses are used for
- VoIP communications to make voice or video calls over the internet.|
+|<a name="pf_sip_addresses">`PF_SIP_ADDRESSES`|Array with a person's SIP addresses (Session Initial Protocol addresses)|
 |<a name="pf_skills">`PF_SKILLS`|Array containing the skills that the person has.|
 |<a name="pf_urls">`PF_URLS`|Array with the person's associated URLs. (Homepage, work, blog, ...)|
 |<a name="pf_user_defined">`PF_USER_DEFINED`|Arbitrary user data that is populated by the end users|
@@ -199,7 +198,7 @@ public GContact::getDateOfBirth(int $iType = self::DT_STRING, string $strFormat 
 
 ```
 The return type can be specified in the `$iType`parameter: <ul>
-<li><b> self::DT_STRING (default):</b> Date as String in f´the format set with `$strFormat`param (default = 'Y-m-d') </li>
+<li><b> self::DT_STRING (default):</b> Date as String in the format set with `$strFormat`param (default = 'Y-m-d') </li>
 <li><b> self::DT_UNIX_TIMESTAMP:</b> Date as unix timestamp</li>
 <li><b> self::DT_OBJECT:</b> Date as DateTime object </li></ul>
 
@@ -346,7 +345,7 @@ public GContact::isStarred() : bool
 
 ```
 The property 'starred' just means, the contact belongs to the system
-group ´contactGroups/starred´.
+group `contactGroups/starred`.
 
 
 **Return Type:** *bool*

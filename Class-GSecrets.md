@@ -5,7 +5,7 @@ Full name:     **\SKien\Google\GSecrets**
 
 ### Helper class for the maintenance of the oauth client data and tokens.
 
-> **Note:**
+> **Note:** <br/>
 > This class ofers the functionality to save tokens in files on the server.
 > This 'mode' was implemented for development purposes:
 > - for easier read the tokens returned by the google API
@@ -52,16 +52,16 @@ Create an instance of the class.
 ```php
 public GSecrets::__construct(int $iKeepLoggedIn, int $iSaveTokensAt = self::TOKEN_COOKIE)
 ```
-** DO NOT USE ´$iSaveTokensAt = self::TOKEN_FILE´ IN PUBLIC ENVIRONMENT **
-In 'self::TOKEN_FILE - Mode' the ´$iKeepLoggedIn´ param is ignored since the tokens
+**DO NOT USE `$iSaveTokensAt = self::TOKEN_FILE` IN PUBLIC ENVIRONMENT** <br/>
+In 'self::TOKEN_FILE - Mode' the `$iKeepLoggedIn` param is ignored since the tokens
 saved in files that never expires unless they are deleted manually...
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iKeepLoggedIn` | **int**  | (0 -> session only, -1 -> 'forever', other value -> days to keep the login |
-| `iSaveTokensAt` | **int**  |  |
+| `iKeepLoggedIn` | **int**  | 0 (default) -> session only, -1 -> 'forever', other value -> days to keep the login |
+| `iSaveTokensAt` | **int**  | `self::TOKEN_COOKIE` (default) or `self::TOKEN_FILE` |
 
 
 [[go to top]](#gsecrets)
@@ -205,7 +205,7 @@ public GSecrets::setSecretsPath(string $strSecretsPath) : void
 
 ```
 The directory must not be write-protected and should be protected
-agains access from outside (.htacces: ´deny from all´).
+agains access from outside (.htacces: `deny from all`).
 
 **Parameters:**
 

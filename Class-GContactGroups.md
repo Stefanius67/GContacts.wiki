@@ -9,12 +9,12 @@ This class encapsulates the following Google People API resources:
  - contactGroups
  - contactGroups.members
 
-If one of the methods that calls the google API fails (if it returns ´false´),
+If one of the methods that calls the google API fails (if it returns `false`),
 the last responsecode and furter informations can be retrieved through
-following methods of the ´GClient´ instance this object was created with:
- - ´$oClient->getLastResponseCode()´
- - ´$oClient->getLastError()´
- - ´$oClient->getLastStatus()´
+following methods of the `GClient` instance this object was created with:
+ - `$oClient->getLastResponseCode()`
+ - `$oClient->getLastError()`
+ - `$oClient->getLastStatus()`
 
 
 **See Also:**
@@ -40,14 +40,14 @@ following methods of the ´GClient´ instance this object was created with:
 |<a name="gt_system_contact_groups">`GT_SYSTEM_CONTACT_GROUPS`|System defined contact group|
 |<a name="data_list">`DATA_LIST`|full data list|
 |<a name="res_list">`RES_LIST`|list as associative array resourceName -> groupName|
-|<a name="grp_starred">`GRP_STARRED`|resourceNames of the systemGroups|
-|<a name="grp_chat_buddies">`GRP_CHAT_BUDDIES`||
-|<a name="grp_all">`GRP_ALL`||
-|<a name="grp_my_contacts">`GRP_MY_CONTACTS`||
-|<a name="grp_friends">`GRP_FRIENDS`||
-|<a name="grp_family">`GRP_FAMILY`||
-|<a name="grp_coworkers">`GRP_COWORKERS`||
-|<a name="grp_blocked">`GRP_BLOCKED`||
+|<a name="grp_starred">`GRP_STARRED`|system group 'starred'|
+|<a name="grp_chat_buddies">`GRP_CHAT_BUDDIES`|system group 'chatBuddies'|
+|<a name="grp_all">`GRP_ALL`|system group 'all'|
+|<a name="grp_my_contacts">`GRP_MY_CONTACTS`|system group 'myContacts'|
+|<a name="grp_friends">`GRP_FRIENDS`|system group 'friends'|
+|<a name="grp_family">`GRP_FAMILY`|system group 'family'|
+|<a name="grp_coworkers">`GRP_COWORKERS`|system group 'coworkers'|
+|<a name="grp_blocked">`GRP_BLOCKED`|system group 'blocked'|
 
 
 
@@ -124,9 +124,9 @@ public GContactGroups::addGroupFields(mixed $fields) : void
 
 ```
 Can be called multiple and/or by passing an array of groupFields. All
-const self::GF_xxxx can be specified.
+const `self::GF_xxxx` can be specified.
 Normally the groupFields parameter is left blank, which means that
-all groupFields except GF_CLIENT_DATA are taken into account.
+all groupFields except `GF_CLIENT_DATA` are taken into account.
 
 **Parameters:**
 
@@ -173,7 +173,7 @@ Delete the contact group specified by the resourceName.
 public GContactGroups::deleteGroup(string $strResourceName, bool $bDeleteContacts = false) : bool
 
 ```
-If the param ´$bDeleteContacts´ is set to true, ALL contacts that are asigned to
+If the param `$bDeleteContacts` is set to true, ALL contacts that are asigned to
 the group to delete will be <b>deleted</b> to!
 
 **Parameters:**
@@ -253,18 +253,18 @@ Get the whole list of the contact groups.
 public GContactGroups::list(string $strGroupType = self::GT_ALL_CONTACT_GROUPS, int $iListType = self::RES_LIST) : array|false
 
 ```
-The type of the groups to l ist (All, User or System) can be specified by the
-´$strGroupType´ parameter.  <br/><br/>
-The content of the result array can be specified with the ´$iListType´ parameter.
-´self::RES_LIST´:    all groups as associative array ´ressourceName´ -> ´groupName´.
-´self::DATA_LIST´:   an array of all ContactGroup - objects.
+The type of the groups to list (All, User or System) can be specified by the
+`$strGroupType` parameter.  <br/><br/>
+The content of the result array can be specified with the `$iListType` parameter.
+- `self::RES_LIST`:    all groups as associative array `ressourceName` -> `groupName`.
+- `self::DATA_LIST`:   an array of all ContactGroup - objects.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strGroupType` | **string**  | use one of the ´self::GT_xxx´ constants |
-| `iListType` | **int**  | content of the result array (´self::RES_LIST´ or ´self::DATA_LIST´) |
+| `strGroupType` | **string**  | use one of the `self::GT_xxx` constants |
+| `iListType` | **int**  | content of the result array (`self::RES_LIST` or `self::DATA_LIST`) |
 
 **Return Type:** *array|false*
 

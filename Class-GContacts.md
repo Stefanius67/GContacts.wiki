@@ -309,7 +309,7 @@ Set or unset the 'starred' mark for the specified contact.
 public GContacts::setContactStarred(string $strResourceName, bool $bSetStarred = true) : bool
 
 ```
-The 'starred' mark just means, the contact belongs to the system group ´contactGroups/starred´.
+The 'starred' mark just means, the contact belongs to the system group `contactGroups/starred`.
 
 **Parameters:**
 
