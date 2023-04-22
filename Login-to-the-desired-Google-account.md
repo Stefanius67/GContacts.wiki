@@ -2,6 +2,7 @@ In order to send requests to the Google People API, a login with **OAuth2** auth
 the desired Google account with the needed scope is required.
 
 ## The code flow for the login, authentication, using the API and refresh access token
+![oauth_flow.jpg](./images/oauth_flow.jpg)
 1. User Starts the web application.
 2. The application build an *google auth URL* using the *client-id* and specifies the needed scope.  
    The browser have to be redirected to this URL.
