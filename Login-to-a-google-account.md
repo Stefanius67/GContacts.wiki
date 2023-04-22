@@ -26,7 +26,9 @@ At least 2 PHP fiels are needed to realize this login:
 1. Build the auth-URI and redirect to
 2. The configured redirect-URI to receive the auth-code
 
-**Prerequistes is an existing OAuth client configuration in `secrets/google_secrets.json`**
+**Prerequistes is an existing OAuth client configuration in the `secrets/google_secrets.json` file**  
+**See [Create a google project](./Create-a-google-project-at-google-console) for mor information**
+
 ### Build the auth-URI
 ```php
 $oSecrets = new GSecrets();
