@@ -228,7 +228,7 @@ public GContacts::search(string $strQuery) : array|false
 > The count of contacts, the search request returns is limitetd to the
 > pageSize (which is limited itself to max. 30 at all). If there are
 > more contacts in the list that matches the query, unfortunately NO
-> further information aboutthat additional contacts - and how many - are
+> further information about that additional contacts - and how many - are
 > available!
 
 **Parameters:**
