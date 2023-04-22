@@ -3,13 +3,26 @@ Full name:     **\SKien\Google\GContacts**
 
 ---
 
-### Class representing the contacts of a google account.
+### Class to manage the contacts of a google account.
 
+This class encapsulates the following Google People API resources:
+ - people
+ - people.connections
 
+If one of the methods that calls the google API fails (if it returns `false`),
+the last responsecode and furter informations can be retrieved through
+following methods of the `GClient` instance this object was created with:
+ - `$oClient->getLastResponseCode()`
+ - `$oClient->getLastError()`
+ - `$oClient->getLastStatus()`
 
 
 **See Also:**
-- <a target="_blank" href="https://developers.google.com/people/api/rest">https://developers.google.com/people/api/rest</a> 
+- [\SKien\Google\GClient::getLastResponseCode()](Class-GClient#getlastresponsecode)
+- [\SKien\Google\GClient::getLastError()](Class-GClient#getlasterror)
+- [\SKien\Google\GClient::getLastStatus()](Class-GClient#getlaststatus)
+- <a target="_blank" href="https://developers.google.com/people/api/rest/v1/people">https://developers.google.com/people/api/rest/v1/people</a> 
+- <a target="_blank" href="https://developers.google.com/people/api/rest/v1/people.connections">https://developers.google.com/people/api/rest/v1/people.connections</a> 
 
 
 
