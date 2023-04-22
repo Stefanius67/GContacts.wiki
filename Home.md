@@ -12,6 +12,7 @@ The following functionalities are supported:
 - set / remove contact photos
 
 ## General notes
-Managing Google Contacts using the Google Person API involves two steps:
-1. Login / authentication to the desired Google account
-2. Sending HTTP requests to read, write or delete contact data
+Managing Google Contacts using the Google Person API involves three steps:
+1. Create a google project at google console to get an API key and OAuth 2.0 client data
+2. Login / authentication to the desired Google account
+3. Sending HTTP requests to read, write or delete contact data
