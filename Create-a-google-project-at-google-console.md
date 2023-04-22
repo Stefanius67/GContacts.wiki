@@ -1,7 +1,6 @@
 First step is to create and setup a new project on the google console at https://console.cloud.google.com/.
 
 1. Create a project with your prefered name  
-   ![new_google_project1.png](./images/new_google_project1.png)
 2. Enable the **Google People API**
 3. Create Credentials
    - Credential Type 
