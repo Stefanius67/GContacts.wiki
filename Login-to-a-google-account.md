@@ -37,7 +37,7 @@ failes and the generated authentication code is invalid!**.
 ```php
 $oSecrets = new GSecrets();
 $oClient = new GClient();
-$oClient->setOAuthClient($oSecrets->getOAuthClient());
+$oClient->setOAuthClient($oSecrets->getClientSecrets());
 $oClient->addScope(GContacts::CONTACTS);
 $oClient->addScope(GContacts::CONTACTS_OTHER_READONLY);
 
@@ -58,7 +58,7 @@ header('Location: ' . filter_var($strAuthURL, FILTER_SANITIZE_URL));
 ```php
 $oSecrets = new GSecrets();
 $oClient = new GClient();
-$oClient->setOAuthClient($oSecrets->getOAuthClient());
+$oClient->setOAuthClient($oSecrets->getClientSecrets());
 if ($oClient->fetchTokens($_GET['code'])) {
     $oSecrets->saveRefreshToken($oClient->getRefreshToken());
     $oSecrets->saveAccessToken($oClient->getAccessToken());
