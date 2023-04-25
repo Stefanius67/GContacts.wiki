@@ -23,7 +23,17 @@ if ($oClient->isAccessTokenExpired()) {
 
 Use the created `GClient` instance to access the API resource. 
 - class [GContacts](./Class-GContacts) for access to the contacts of the user
+  - [list](./Class-GContacts#list)
+  - [search](./Class-GContacts#search)
+  - [getContact](./Class-GContacts#getcontact)
+  - [updateContact](./Class-GContacts#updatecontact), [createContact](./Class-GContacts#createcontact), [deleteContact](./Class-GContacts#deletecontact)
+  - [setContactStarred](./Class-GContacts#setcontactstarred)
+  - [setContactPhoto](./Class-GContacts#setcontactphoto), [setContactPhotoFile](./Class-GContacts#setcontactphotofile), [deleteContactPhoto](./Class-GContacts#deletecontactphoto)
 - class [GContactGroups](./Class-GContactGroups) for access to the contact groups of the user
+  - [list](./Class-GContactGroups#list)
+  - [getGroup](./Class-GContactGroups#getgroup)
+  - [updateGroup](#updategroup), [createGroup](./Class-GContactGroups#creategroup), [deleteGroup](./Class-GContactGroups#deletegroup)
+  - [addContactsToGroup](./Class-GContactGroups#addcontactstogroup), [removeContactsFromGroup](./Class-GContactGroups#removecontactsfromgroup)
 
 ```php
 $oContacts = new GContacts($oClient);
