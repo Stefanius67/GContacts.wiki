@@ -237,12 +237,19 @@ Search within the contacts.
 public GContacts::search(string $strQuery) : array|false
 
 ```
+The query matches on a contact's `names`, `nickNames`, `emailAddresses`,
+`phoneNumbers`, and `organizations` fields. The search for phone numbers only
+works, if leading '+' and contained '(', ')' or spaces are omitted in the query!
+The query is used to match <b>prefix</B> phrases of the fields on a person.
+For example, a person with name "foo name" matches queries such as "f", "fo",
+"foo", "foo n", "nam", etc., but not "oo n".
 > <b>Note:</b>
 > The count of contacts, the search request returns is limitetd to the
 > pageSize (which is limited itself to max. 30 at all). If there are
 > more contacts in the list that matches the query, unfortunately NO
 > further information about that additional contacts - and how many - are
 > available!
+> See https://developers.google.com/people/v1/contacts#search_the_users_contacts
 
 **Parameters:**
 

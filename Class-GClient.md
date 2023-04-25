@@ -596,7 +596,7 @@ Set the OAuth2 client configuration from the google API console.
 
 
 ```php
-public GClient::setOAuthClient(string $strOAuthClient) : void
+public GClient::setOAuthClient(string $strClientSecrets) : void
 
 ```
 The method tries to extract
@@ -606,13 +606,13 @@ The method tries to extract
 - $strTokenURI
 - $strClientSecret
 - $strRedirectURI
-from the JSO config file.
+from the JSON config file.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strOAuthClient` | **string**  | filename or json-data |
+| `strClientSecrets` | **string**  | filename |
 
 
 [[go to top]](#gclient)

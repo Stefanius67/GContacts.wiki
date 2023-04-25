@@ -35,7 +35,7 @@ Full name:     **\SKien\Google\GSecrets**
 |:---  |:---         |
 | [__construct](#__construct) |Create an instance of the class.|
 | [getAccessToken](#getaccesstoken) |Gets the last saved accesToken.|
-| [getOAuthClient](#getoauthclient) |Get full path and filename of the oauth client configuration file.|
+| [getClientSecrets](#getclientsecrets) |Get full path and filename of the oauth client configuration file.|
 | [getRefreshToken](#getrefreshtoken) |Gets the last saved refreshToken.|
 | [logout](#logout) |Logout from the google account.|
 | [saveAccessToken](#saveaccesstoken) |Save accessToken.|
@@ -85,12 +85,12 @@ public GSecrets::getAccessToken() : array
 [[go to top]](#gsecrets)
 
 ---
-### getOAuthClient
+### getClientSecrets
 Get full path and filename of the oauth client configuration file.
 
 
 ```php
-public GSecrets::getOAuthClient() : string
+public GSecrets::getClientSecrets() : string
 
 ```
 
