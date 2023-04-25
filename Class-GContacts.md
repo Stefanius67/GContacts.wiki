@@ -30,9 +30,9 @@ following methods of the `GClient` instance this object was created with:
 
 | Constant  | Description |
 |:---       |:---  |
-|<a name="contacts">`CONTACTS`|valid scopes to retrieve person data|
-|<a name="contacts_readonly">`CONTACTS_READONLY`||
-|<a name="contacts_other_readonly">`CONTACTS_OTHER_READONLY`||
+|<a name="contacts">`CONTACTS`|full access to the users contacts|
+|<a name="contacts_readonly">`CONTACTS_READONLY`|readonly access to the users contacts|
+|<a name="contacts_other_readonly">`CONTACTS_OTHER_READONLY`|readonly access to the users other contacts|
 |<a name="so_last_modified_ascending">`SO_LAST_MODIFIED_ASCENDING`|Sort people by when they were changed; older entries first.|
 |<a name="so_last_modified_descending">`SO_LAST_MODIFIED_DESCENDING`|Sort people by when they were changed; newer entries first.|
 |<a name="so_first_name_ascending">`SO_FIRST_NAME_ASCENDING`|Sort people by first name.|
@@ -89,7 +89,7 @@ public GContacts::addPersonFields(mixed $fields) : void
 
 ```
 Can be called multiple and/or by passing an array of personFields. All
-const GContact::PF_xxxx can be specified.
+const `GContact::PF_xxxx` can be specified.
 
 **Parameters:**
 
@@ -187,7 +187,7 @@ Get the contact specified by its resourceName.
 public GContacts::getContact(string $strResourceName) : \SKien\Google\GContact|false
 
 ```
-https://developers.google.com/people/api/rest/v1/people/get
+
 
 **Parameters:**
 
@@ -198,6 +198,9 @@ https://developers.google.com/people/api/rest/v1/people/get
 **Return Type:** *\SKien\Google\GContact|false*
 
 
+
+**See Also:**
+- <a target="_blank" href="https://developers.google.com/people/api/rest/v1/people/get">https://developers.google.com/people/api/rest/v1/people/get</a> 
 
 [[go to top]](#gcontacts)
 
@@ -249,13 +252,12 @@ For example, a person with name "foo name" matches queries such as "f", "fo",
 > more contacts in the list that matches the query, unfortunately NO
 > further information about that additional contacts - and how many - are
 > available!
-> See https://developers.google.com/people/v1/contacts#search_the_users_contacts
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strQuery` | **string**  |  |
+| `strQuery` | **string**  | the query to search for |
 
 **Return Type:** *array|false*
 
