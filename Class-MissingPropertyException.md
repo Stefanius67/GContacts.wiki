@@ -3,7 +3,7 @@ Full name:     **\SKien\Google\MissingPropertyException**
 
 ---
 
-### Exception if needed property is not set.
+**Exception if needed property is not set.**
 
 
 

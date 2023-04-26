@@ -3,7 +3,7 @@ Full name:     **\SKien\Google\GClient**
 
 ---
 
-### Class to connect to the google API using OAuth2 authentication.
+**Class to connect to the google API using OAuth2 authentication.**
 
 This class only usese cURL.
 
@@ -70,7 +70,6 @@ Create a client configuration at https://console.cloud.google.com
 ### __construct
 
 
-
 ```php
 public GClient::__construct(\Psr\Log\LoggerInterface $oLogger = null)
 ```
@@ -80,7 +79,7 @@ public GClient::__construct(\Psr\Log\LoggerInterface $oLogger = null)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `oLogger` | **\Psr\Log\LoggerInterface**  |  |
+| `oLogger` | **\Psr\Log\LoggerInterface** |  |
 
 
 [[go to top]](#gclient)
@@ -88,7 +87,6 @@ public GClient::__construct(\Psr\Log\LoggerInterface $oLogger = null)
 ---
 ### addScope
 Add scope that is neede for following API requests.
-
 
 ```php
 public GClient::addScope(string|string[] $scope) : void
@@ -100,7 +98,7 @@ public GClient::addScope(string|string[] $scope) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `scope` | **string &#124; string[]**  |  |
+| `scope` | **string &#124; string[]** |  |
 
 
 [[go to top]](#gclient)
@@ -108,7 +106,6 @@ public GClient::addScope(string|string[] $scope) : void
 ---
 ### buildAuthURL
 Build the URL to call the google OAuth2.
-
 
 ```php
 public GClient::buildAuthURL(string $strLoginHint = '') : string
@@ -124,7 +121,7 @@ Description for the $strLoginHint param from google docs: <br/>
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strLoginHint` | **string**  | an **existing** google account to preselect in the login form. |
+| `strLoginHint` | **string** | an **existing** google account to preselect in the login form. |
 
 **Return Type:** *string*
 
@@ -136,7 +133,6 @@ Description for the $strLoginHint param from google docs: <br/>
 ### fetchJsonResponse
 Cleint request to the API.
 
-
 ```php
 public GClient::fetchJsonResponse(string $strURI, int $iMethod, string[] $aHeader = [], string $data = '') : string|false
 
@@ -147,10 +143,10 @@ public GClient::fetchJsonResponse(string $strURI, int $iMethod, string[] $aHeade
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strURI` | **string**  |  |
-| `iMethod` | **int**  |  |
-| `aHeader` | **string[]**  |  |
-| `data` | **string**  |  |
+| `strURI` | **string** |  |
+| `iMethod` | **int** |  |
+| `aHeader` | **string[]** |  |
+| `data` | **string** |  |
 
 **Return Type:** *string|false*
 
@@ -162,7 +158,6 @@ public GClient::fetchJsonResponse(string $strURI, int $iMethod, string[] $aHeade
 ### fetchTokens
 Send request to get access and refresh token from a passed auth code.
 
-
 ```php
 public GClient::fetchTokens(string $strAuthCode) : bool
 
@@ -173,7 +168,7 @@ public GClient::fetchTokens(string $strAuthCode) : bool
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strAuthCode` | **string**  | the code passed from accounts.google.com |
+| `strAuthCode` | **string** | the code passed from accounts.google.com |
 
 **Return Type:** *bool*
 
@@ -184,7 +179,6 @@ public GClient::fetchTokens(string $strAuthCode) : bool
 ---
 ### getAccessToken
 The current set access token.
-
 
 ```php
 public GClient::getAccessToken() : array
@@ -203,7 +197,6 @@ public GClient::getAccessToken() : array
 ### getAuthHeader
 Get the OAuth HTTP header for API requests.
 
-
 ```php
 public GClient::getAuthHeader() : string
 
@@ -220,7 +213,6 @@ public GClient::getAuthHeader() : string
 ---
 ### getAuthURI
 Getter for the current auth URI.
-
 
 ```php
 public GClient::getAuthURI() : string
@@ -239,7 +231,6 @@ public GClient::getAuthURI() : string
 ### getClientID
 Getter for the current client ID.
 
-
 ```php
 public GClient::getClientID() : string
 
@@ -256,7 +247,6 @@ public GClient::getClientID() : string
 ---
 ### getClientSecret
 Getter for the current client secret.
-
 
 ```php
 public GClient::getClientSecret() : string
@@ -275,7 +265,6 @@ public GClient::getClientSecret() : string
 ### getLastError
 Error text if the last API request has failed.
 
-
 ```php
 public GClient::getLastError() : string
 
@@ -292,7 +281,6 @@ public GClient::getLastError() : string
 ---
 ### getLastResponseCode
 Response code of the last API request.
-
 
 ```php
 public GClient::getLastResponseCode() : int
@@ -311,7 +299,6 @@ public GClient::getLastResponseCode() : int
 ### getLastStatus
 Status if the last API request has failed.
 
-
 ```php
 public GClient::getLastStatus() : string
 
@@ -328,7 +315,6 @@ public GClient::getLastStatus() : string
 ---
 ### getProjectID
 Getter for the current project ID.
-
 
 ```php
 public GClient::getProjectID() : string
@@ -347,7 +333,6 @@ public GClient::getProjectID() : string
 ### getRedirectURI
 Getter for the current redirect URI.
 
-
 ```php
 public GClient::getRedirectURI() : string
 
@@ -364,7 +349,6 @@ public GClient::getRedirectURI() : string
 ---
 ### getRefreshToken
 Getter for the current refresh token.
-
 
 ```php
 public GClient::getRefreshToken() : string
@@ -383,7 +367,6 @@ public GClient::getRefreshToken() : string
 ### getTokenURI
 Getter for the current token URI.
 
-
 ```php
 public GClient::getTokenURI() : string
 
@@ -401,7 +384,6 @@ public GClient::getTokenURI() : string
 ### isAccessTokenExpired
 Check, if the actual set access token has expired.
 
-
 ```php
 public GClient::isAccessTokenExpired(int $iOffset = 20) : bool
 
@@ -413,7 +395,7 @@ the next request.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iOffset` | **int**  | additional offset until 'real' expiration |
+| `iOffset` | **int** | additional offset until 'real' expiration |
 
 **Return Type:** *bool*
 
@@ -425,7 +407,6 @@ the next request.
 ### parseHttpHeader
 Parse the header of an HTTP response.
 
-
 ```php
 public GClient::parseHttpHeader(string $strHeader) : array<string,string>
 
@@ -436,7 +417,7 @@ public GClient::parseHttpHeader(string $strHeader) : array<string,string>
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strHeader` | **string**  |  |
+| `strHeader` | **string** |  |
 
 **Return Type:** *array&lt;string,string&gt;*
 
@@ -448,7 +429,6 @@ public GClient::parseHttpHeader(string $strHeader) : array<string,string>
 ### refreshAccessToken
 Refresh expired access token.
 
-
 ```php
 public GClient::refreshAccessToken(string $strRefreshToken) : array
 
@@ -459,7 +439,7 @@ public GClient::refreshAccessToken(string $strRefreshToken) : array
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strRefreshToken` | **string**  |  |
+| `strRefreshToken` | **string** |  |
 
 **Return Type:** *array*
 
@@ -471,7 +451,6 @@ new access token
 ### setAccessToken
 Set a saved access token.
 
-
 ```php
 public GClient::setAccessToken(string|array $token) : void
 
@@ -482,7 +461,7 @@ public GClient::setAccessToken(string|array $token) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `token` | **string &#124; array**  | accesstoken as string (JSON) or array |
+| `token` | **string &#124; array** | accesstoken as string (JSON) or array |
 
 
 [[go to top]](#gclient)
@@ -490,7 +469,6 @@ public GClient::setAccessToken(string|array $token) : void
 ---
 ### setAuthURI
 Set the current auth URI.
-
 
 ```php
 public GClient::setAuthURI(string $strAuthURI) : void
@@ -502,7 +480,7 @@ public GClient::setAuthURI(string $strAuthURI) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strAuthURI` | **string**  |  |
+| `strAuthURI` | **string** |  |
 
 
 [[go to top]](#gclient)
@@ -510,7 +488,6 @@ public GClient::setAuthURI(string $strAuthURI) : void
 ---
 ### setClientID
 Set the current client ID.
-
 
 ```php
 public GClient::setClientID(string $strClientID) : void
@@ -522,7 +499,7 @@ public GClient::setClientID(string $strClientID) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strClientID` | **string**  |  |
+| `strClientID` | **string** |  |
 
 
 [[go to top]](#gclient)
@@ -530,7 +507,6 @@ public GClient::setClientID(string $strClientID) : void
 ---
 ### setClientSecret
 Set the current client secret.
-
 
 ```php
 public GClient::setClientSecret(string $strClientSecret) : void
@@ -542,7 +518,7 @@ public GClient::setClientSecret(string $strClientSecret) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strClientSecret` | **string**  |  |
+| `strClientSecret` | **string** |  |
 
 
 [[go to top]](#gclient)
@@ -550,7 +526,6 @@ public GClient::setClientSecret(string $strClientSecret) : void
 ---
 ### setError
 Set information about the last error occured.
-
 
 ```php
 public GClient::setError(int $iResponseCode, string $strError, string $strStatus) : void
@@ -563,9 +538,9 @@ method to set an reproduceable errormessage.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iResponseCode` | **int**  |  |
-| `strError` | **string**  |  |
-| `strStatus` | **string**  |  |
+| `iResponseCode` | **int** |  |
+| `strError` | **string** |  |
+| `strStatus` | **string** |  |
 
 
 [[go to top]](#gclient)
@@ -573,7 +548,6 @@ method to set an reproduceable errormessage.
 ---
 ### setLogger
 Set a logger instance.
-
 
 ```php
 public GClient::setLogger(\Psr\Log\LoggerInterface $oLogger) : void
@@ -585,7 +559,7 @@ public GClient::setLogger(\Psr\Log\LoggerInterface $oLogger) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `oLogger` | **\Psr\Log\LoggerInterface**  |  |
+| `oLogger` | **\Psr\Log\LoggerInterface** |  |
 
 
 [[go to top]](#gclient)
@@ -593,7 +567,6 @@ public GClient::setLogger(\Psr\Log\LoggerInterface $oLogger) : void
 ---
 ### setOAuthClient
 Set the OAuth2 client configuration from the google API console.
-
 
 ```php
 public GClient::setOAuthClient(string $strClientSecrets) : void
@@ -612,7 +585,7 @@ from the JSON config file.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strClientSecrets` | **string**  | filename |
+| `strClientSecrets` | **string** | filename |
 
 
 [[go to top]](#gclient)
@@ -620,7 +593,6 @@ from the JSON config file.
 ---
 ### setProjectID
 Set the current project ID.
-
 
 ```php
 public GClient::setProjectID(string $strProjectID) : void
@@ -632,7 +604,7 @@ public GClient::setProjectID(string $strProjectID) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strProjectID` | **string**  |  |
+| `strProjectID` | **string** |  |
 
 
 [[go to top]](#gclient)
@@ -640,7 +612,6 @@ public GClient::setProjectID(string $strProjectID) : void
 ---
 ### setRedirectURI
 Set the current redirect URI.
-
 
 ```php
 public GClient::setRedirectURI(string $strRedirectURI) : void
@@ -652,7 +623,7 @@ public GClient::setRedirectURI(string $strRedirectURI) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strRedirectURI` | **string**  |  |
+| `strRedirectURI` | **string** |  |
 
 
 [[go to top]](#gclient)
@@ -660,7 +631,6 @@ public GClient::setRedirectURI(string $strRedirectURI) : void
 ---
 ### setTokenURI
 Set the current token URI.
-
 
 ```php
 public GClient::setTokenURI(string $strTokenURI) : void
@@ -672,7 +642,7 @@ public GClient::setTokenURI(string $strTokenURI) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strTokenURI` | **string**  |  |
+| `strTokenURI` | **string** |  |
 
 
 [[go to top]](#gclient)

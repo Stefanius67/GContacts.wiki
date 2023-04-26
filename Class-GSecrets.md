@@ -3,7 +3,7 @@ Full name:     **\SKien\Google\GSecrets**
 
 ---
 
-### Helper class for the maintenance of the oauth client data and tokens.
+**Helper class for the maintenance of the oauth client data and tokens.**
 
 > **Note:** <br/>
 > This class ofers the functionality to save tokens in files on the server.
@@ -48,7 +48,6 @@ Full name:     **\SKien\Google\GSecrets**
 ### __construct
 Create an instance of the class.
 
-
 ```php
 public GSecrets::__construct(int $iKeepLoggedIn, int $iSaveTokensAt = self::TOKEN_COOKIE)
 ```
@@ -60,8 +59,8 @@ saved in files that never expires unless they are deleted manually...
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iKeepLoggedIn` | **int**  | 0 (default) -> session only, -1 -> 'forever', other value -> days to keep the login |
-| `iSaveTokensAt` | **int**  | `self::TOKEN_COOKIE` (default) or `self::TOKEN_FILE` |
+| `iKeepLoggedIn` | **int** | 0 (default) -> session only, -1 -> 'forever', other value -> days to keep the login |
+| `iSaveTokensAt` | **int** | `self::TOKEN_COOKIE` (default) or `self::TOKEN_FILE` |
 
 
 [[go to top]](#gsecrets)
@@ -69,7 +68,6 @@ saved in files that never expires unless they are deleted manually...
 ---
 ### getAccessToken
 Gets the last saved accesToken.
-
 
 ```php
 public GSecrets::getAccessToken() : array
@@ -88,7 +86,6 @@ public GSecrets::getAccessToken() : array
 ### getClientSecrets
 Get full path and filename of the oauth client configuration file.
 
-
 ```php
 public GSecrets::getClientSecrets() : string
 
@@ -105,7 +102,6 @@ public GSecrets::getClientSecrets() : string
 ---
 ### getRefreshToken
 Gets the last saved refreshToken.
-
 
 ```php
 public GSecrets::getRefreshToken() : string
@@ -124,7 +120,6 @@ public GSecrets::getRefreshToken() : string
 ### logout
 Logout from the google account.
 
-
 ```php
 public GSecrets::logout() : void
 
@@ -139,7 +134,6 @@ Deletes a saved access- and refreshToken.
 ### saveAccessToken
 Save accessToken.
 
-
 ```php
 public GSecrets::saveAccessToken(array $aToken) : void
 
@@ -150,7 +144,7 @@ public GSecrets::saveAccessToken(array $aToken) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `aToken` | **array**  |  |
+| `aToken` | **array** |  |
 
 
 [[go to top]](#gsecrets)
@@ -158,7 +152,6 @@ public GSecrets::saveAccessToken(array $aToken) : void
 ---
 ### saveRefreshToken
 Save the refreshToken.
-
 
 ```php
 public GSecrets::saveRefreshToken(string $strRefreshToken) : void
@@ -170,7 +163,7 @@ public GSecrets::saveRefreshToken(string $strRefreshToken) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strRefreshToken` | **string**  |  |
+| `strRefreshToken` | **string** |  |
 
 
 [[go to top]](#gsecrets)
@@ -178,7 +171,6 @@ public GSecrets::saveRefreshToken(string $strRefreshToken) : void
 ---
 ### setSecretsFilename
 Sets the filename of the google oauth client configuration file.
-
 
 ```php
 public GSecrets::setSecretsFilename(string $strSecretsFilename) : void
@@ -190,7 +182,7 @@ public GSecrets::setSecretsFilename(string $strSecretsFilename) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strSecretsFilename` | **string**  |  |
+| `strSecretsFilename` | **string** |  |
 
 
 [[go to top]](#gsecrets)
@@ -198,7 +190,6 @@ public GSecrets::setSecretsFilename(string $strSecretsFilename) : void
 ---
 ### setSecretsPath
 Set the path where the secrets- and token files are located.
-
 
 ```php
 public GSecrets::setSecretsPath(string $strSecretsPath) : void
@@ -211,7 +202,7 @@ agains access from outside (.htacces: `deny from all`).
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strSecretsPath` | **string**  |  |
+| `strSecretsPath` | **string** |  |
 
 
 [[go to top]](#gsecrets)

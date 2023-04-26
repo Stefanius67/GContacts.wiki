@@ -3,7 +3,7 @@ Full name:     **\SKien\Google\GContacts**
 
 ---
 
-### Class to manage the contacts of a google account.
+**Class to manage the contacts of a google account.**
 
 This class encapsulates the following Google People API resources:
  - people
@@ -64,7 +64,6 @@ following methods of the `GClient` instance this object was created with:
 ### __construct
 Create instance an pass the clinet for the requests.
 
-
 ```php
 public GContacts::__construct(\SKien\Google\GClient $oClient)
 ```
@@ -74,7 +73,7 @@ public GContacts::__construct(\SKien\Google\GClient $oClient)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `oClient` | **\SKien\Google\GClient**  |  |
+| `oClient` | **\SKien\Google\GClient** |  |
 
 
 [[go to top]](#gcontacts)
@@ -83,19 +82,21 @@ public GContacts::__construct(\SKien\Google\GClient $oClient)
 ### addPersonFields
 Add personFields/readMask for next request.
 
-
 ```php
 public GContacts::addPersonFields(mixed $fields) : void
 
 ```
 Can be called multiple and/or by passing an array of personFields. All
 const `GContact::PF_xxxx` can be specified.
+If no personFields specified before an API call, as default setting
+- `self::DEF_DETAIL_PERSON_FIELDS` for the getContact() and
+- `self::DEF_LIST_PERSON_FIELDS` for the list() and search() call is used
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `fields` | **mixed**  |  |
+| `fields` | **mixed** |  |
 
 
 [[go to top]](#gcontacts)
@@ -103,7 +104,6 @@ const `GContact::PF_xxxx` can be specified.
 ---
 ### createContact
 Creates a new contact.
-
 
 ```php
 public GContacts::createContact(\SKien\Google\GContact $oContact) : \SKien\Google\GContact|false
@@ -115,7 +115,7 @@ public GContacts::createContact(\SKien\Google\GContact $oContact) : \SKien\Googl
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `oContact` | **\SKien\Google\GContact**  |  |
+| `oContact` | **\SKien\Google\GContact** |  |
 
 **Return Type:** *\SKien\Google\GContact|false*
 
@@ -130,7 +130,6 @@ public GContacts::createContact(\SKien\Google\GContact $oContact) : \SKien\Googl
 ### deleteContact
 Delete the requested contact.
 
-
 ```php
 public GContacts::deleteContact(string $strResourceName) : bool
 
@@ -141,7 +140,7 @@ public GContacts::deleteContact(string $strResourceName) : bool
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strResourceName` | **string**  |  |
+| `strResourceName` | **string** |  |
 
 **Return Type:** *bool*
 
@@ -156,7 +155,6 @@ public GContacts::deleteContact(string $strResourceName) : bool
 ### deleteContactPhoto
 Delete contact photo for given contact.
 
-
 ```php
 public GContacts::deleteContactPhoto(string $strResourceName) : bool
 
@@ -167,7 +165,7 @@ public GContacts::deleteContactPhoto(string $strResourceName) : bool
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strResourceName` | **string**  |  |
+| `strResourceName` | **string** |  |
 
 **Return Type:** *bool*
 
@@ -182,24 +180,25 @@ public GContacts::deleteContactPhoto(string $strResourceName) : bool
 ### getContact
 Get the contact specified by its resourceName.
 
-
 ```php
 public GContacts::getContact(string $strResourceName) : \SKien\Google\GContact|false
 
 ```
-
+Note that only the person fields specified with `addPersonFields()` are included
+in the result.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strResourceName` | **string**  |  |
+| `strResourceName` | **string** |  |
 
 **Return Type:** *\SKien\Google\GContact|false*
 
 
 
 **See Also:**
+- [\SKien\Google\GContact::addPersonFields()](Class-GContact#addpersonfields)
 - <a target="_blank" href="https://developers.google.com/people/api/rest/v1/people/get">https://developers.google.com/people/api/rest/v1/people/get</a> 
 
 [[go to top]](#gcontacts)
@@ -207,7 +206,6 @@ public GContacts::getContact(string $strResourceName) : \SKien\Google\GContact|f
 ---
 ### list
 Get the whole contact list.
-
 
 ```php
 public GContacts::list(string $strSortOrder = self::SO_LAST_NAME_ASCENDING, string $strGroupResourceName = '') : array|false
@@ -219,8 +217,8 @@ public GContacts::list(string $strSortOrder = self::SO_LAST_NAME_ASCENDING, stri
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strSortOrder` | **string**  | one of the self::SO_xxx constants |
-| `strGroupResourceName` | **string**  |  |
+| `strSortOrder` | **string** | one of the self::SO_xxx constants |
+| `strGroupResourceName` | **string** |  |
 
 **Return Type:** *array|false*
 
@@ -234,7 +232,6 @@ public GContacts::list(string $strSortOrder = self::SO_LAST_NAME_ASCENDING, stri
 ---
 ### search
 Search within the contacts.
-
 
 ```php
 public GContacts::search(string $strQuery) : array|false
@@ -257,7 +254,7 @@ For example, a person with name "foo name" matches queries such as "f", "fo",
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strQuery` | **string**  | the query to search for |
+| `strQuery` | **string** | the query to search for |
 
 **Return Type:** *array|false*
 
@@ -272,7 +269,6 @@ For example, a person with name "foo name" matches queries such as "f", "fo",
 ### setContactPhoto
 Set contact photo from base64 encoded image data.
 
-
 ```php
 public GContacts::setContactPhoto(string $strResourceName, string $blobPhoto) : bool
 
@@ -283,8 +279,8 @@ public GContacts::setContactPhoto(string $strResourceName, string $blobPhoto) : 
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strResourceName` | **string**  |  |
-| `blobPhoto` | **string**  | base64 encoded image |
+| `strResourceName` | **string** |  |
+| `blobPhoto` | **string** | base64 encoded image |
 
 **Return Type:** *bool*
 
@@ -299,7 +295,6 @@ public GContacts::setContactPhoto(string $strResourceName, string $blobPhoto) : 
 ### setContactPhotoFile
 Set contact photo from image file.
 
-
 ```php
 public GContacts::setContactPhotoFile(string $strResourceName, string $strFilename) : bool
 
@@ -310,8 +305,8 @@ Supported types are JPG, PNG, GIF and BMP.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strResourceName` | **string**  |  |
-| `strFilename` | **string**  |  |
+| `strResourceName` | **string** |  |
+| `strFilename` | **string** |  |
 
 **Return Type:** *bool*
 
@@ -326,7 +321,6 @@ Supported types are JPG, PNG, GIF and BMP.
 ### setContactStarred
 Set or unset the 'starred' mark for the specified contact.
 
-
 ```php
 public GContacts::setContactStarred(string $strResourceName, bool $bSetStarred = true) : bool
 
@@ -337,8 +331,8 @@ The 'starred' mark just means, the contact belongs to the system group `contactG
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strResourceName` | **string**  |  |
-| `bSetStarred` | **bool**  |  |
+| `strResourceName` | **string** |  |
+| `bSetStarred` | **bool** |  |
 
 **Return Type:** *bool*
 
@@ -354,7 +348,6 @@ The 'starred' mark just means, the contact belongs to the system group `contactG
 ### setPageSize
 Set the pagesize for reading lists.
 
-
 ```php
 public GContacts::setPageSize(int $iPageSize) : void
 
@@ -367,7 +360,7 @@ May be limited to the max. pgaesize for the request.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iPageSize` | **int**  |  |
+| `iPageSize` | **int** |  |
 
 
 [[go to top]](#gcontacts)
@@ -375,7 +368,6 @@ May be limited to the max. pgaesize for the request.
 ---
 ### updateContact
 Updates an existing contact specified by resourceName.
-
 
 ```php
 public GContacts::updateContact(string $strResourceName, \SKien\Google\GContact $oContact) : \SKien\Google\GContact|false
@@ -389,8 +381,8 @@ Reload the data from the server and make the changes again!
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strResourceName` | **string**  |  |
-| `oContact` | **\SKien\Google\GContact**  |  |
+| `strResourceName` | **string** |  |
+| `oContact` | **\SKien\Google\GContact** |  |
 
 **Return Type:** *\SKien\Google\GContact|false*
 

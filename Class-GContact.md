@@ -3,7 +3,7 @@ Full name:     **\SKien\Google\GContact**
 
 ---
 
-### This class represents one single contact/person within the google contacts.
+**This class represents one single contact/person within the google contacts.**
 
 
 
@@ -80,7 +80,6 @@ Full name:     **\SKien\Google\GContact**
 ### __construct
 
 
-
 ```php
 public GContact::__construct(array $aData = null)
 ```
@@ -90,7 +89,7 @@ public GContact::__construct(array $aData = null)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `aData` | **array**  |  |
+| `aData` | **array** |  |
 
 
 [[go to top]](#gcontact)
@@ -98,7 +97,6 @@ public GContact::__construct(array $aData = null)
 ---
 ### belongsToGroup
 Checks, if current contact belongs to requested contact group.
-
 
 ```php
 public GContact::belongsToGroup(string $strGroupResourceName) : bool
@@ -110,7 +108,7 @@ public GContact::belongsToGroup(string $strGroupResourceName) : bool
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strGroupResourceName` | **string**  |  |
+| `strGroupResourceName` | **string** |  |
 
 **Return Type:** *bool*
 
@@ -122,7 +120,6 @@ public GContact::belongsToGroup(string $strGroupResourceName) : bool
 ### createEmpty
 Create a template object with an empty element for each requested personField - section.
 
-
 ```php
 public static GContact::createEmpty(string[] $aPersonFields = null) : \SKien\Google\GContact
 
@@ -133,7 +130,7 @@ Adds empty metadata to the object.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `aPersonFields` | **string[]**  |  |
+| `aPersonFields` | **string[]** |  |
 
 **Return Type:** *\SKien\Google\GContact*
 
@@ -145,7 +142,6 @@ Adds empty metadata to the object.
 ### fromArray
 Create a instance from a array.
 
-
 ```php
 public static GContact::fromArray(array $aData) : \SKien\Google\GContact
 
@@ -156,7 +152,7 @@ public static GContact::fromArray(array $aData) : \SKien\Google\GContact
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `aData` | **array**  |  |
+| `aData` | **array** |  |
 
 **Return Type:** *\SKien\Google\GContact*
 
@@ -168,7 +164,6 @@ public static GContact::fromArray(array $aData) : \SKien\Google\GContact
 ### fromJSON
 Create a instance from a fetched JSON contact.
 
-
 ```php
 public static GContact::fromJSON(string $strJSON, string[] $aPersonFields = null) : \SKien\Google\GContact
 
@@ -179,8 +174,8 @@ public static GContact::fromJSON(string $strJSON, string[] $aPersonFields = null
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strJSON` | **string**  |  |
-| `aPersonFields` | **string[]**  |  |
+| `strJSON` | **string** |  |
+| `aPersonFields` | **string[]** |  |
 
 **Return Type:** *\SKien\Google\GContact*
 
@@ -191,7 +186,6 @@ public static GContact::fromJSON(string $strJSON, string[] $aPersonFields = null
 ---
 ### getDateOfBirth
 Get date of birth.
-
 
 ```php
 public GContact::getDateOfBirth(int $iType = self::DT_STRING, string $strFormat = 'Y-m-d') : string|int|\DateTime|null
@@ -211,8 +205,8 @@ if the property is not set in the contact method returns: <ul>
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iType` | **int**  | self::DT_STRING (default), self::DT_UNIX_TIMESTAMP or self::DT_OBJECT |
-| `strFormat` | **string**  | Date format compliant to DateTime::format() (default 'Y-m-d') |
+| `iType` | **int** | self::DT_STRING (default), self::DT_UNIX_TIMESTAMP or self::DT_OBJECT |
+| `strFormat` | **string** | Date format compliant to DateTime::format() (default 'Y-m-d') |
 
 **Return Type:** *string|int|\DateTime|null*
 
@@ -226,7 +220,6 @@ if the property is not set in the contact method returns: <ul>
 
 ---
 ### getDisplayName
-
 
 
 ```php
@@ -246,7 +239,6 @@ public GContact::getDisplayName() : string
 ### getLastModified
 Get last modification timestamp.
 
-
 ```php
 public GContact::getLastModified(string $strTimezone = null) : int
 
@@ -257,7 +249,7 @@ public GContact::getLastModified(string $strTimezone = null) : int
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strTimezone` | **string**  | valid timezone |
+| `strTimezone` | **string** | valid timezone |
 
 **Return Type:** *int*
 
@@ -269,7 +261,6 @@ unixtimestamp of last modification
 ### getPrimaryItemIndex
 Get the index of the primary item of the given personFields.
 
-
 ```php
 public GContact::getPrimaryItemIndex(string $strPersonFields) : int
 
@@ -280,7 +271,7 @@ public GContact::getPrimaryItemIndex(string $strPersonFields) : int
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strPersonFields` | **string**  |  |
+| `strPersonFields` | **string** |  |
 
 **Return Type:** *int*
 
@@ -293,7 +284,6 @@ $iPrimaryIndex   -1 if no items found or no item marked as primary
 
 ---
 ### getResourceName
-
 
 
 ```php
@@ -313,7 +303,6 @@ public GContact::getResourceName() : string
 ### isPrimaryItem
 Checks, if given item is marked as primary item.
 
-
 ```php
 public GContact::isPrimaryItem(array $aItem) : bool
 
@@ -324,7 +313,7 @@ public GContact::isPrimaryItem(array $aItem) : bool
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `aItem` | **array**  |  |
+| `aItem` | **array** |  |
 
 **Return Type:** *bool*
 
@@ -338,7 +327,6 @@ public GContact::isPrimaryItem(array $aItem) : bool
 ---
 ### isStarred
 Checks, if current contact is starred.
-
 
 ```php
 public GContact::isStarred() : bool
@@ -358,7 +346,6 @@ group `contactGroups/starred`.
 ### setDateOfBirth
 Set date of birth.
 
-
 ```php
 public GContact::setDateOfBirth(string|int|\DateTime $DateOfBirth) : void
 
@@ -369,7 +356,7 @@ public GContact::setDateOfBirth(string|int|\DateTime $DateOfBirth) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `DateOfBirth` | **string &#124; int &#124; \DateTime**  | can be string (format YYYY-MM-DD), int (unixtimestamp) or DateTime - object |
+| `DateOfBirth` | **string &#124; int &#124; \DateTime** | can be string (format YYYY-MM-DD), int (unixtimestamp) or DateTime - object |
 
 
 [[go to top]](#gcontact)
@@ -377,7 +364,6 @@ public GContact::setDateOfBirth(string|int|\DateTime $DateOfBirth) : void
 ---
 ### setMetaData
 Set the meta data for the contact.
-
 
 ```php
 public GContact::setMetaData(string $strType, string $strID, string $strETag) : void
@@ -394,9 +380,9 @@ clients should fetch the latest changes and merge their updates.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strType` | **string**  |  |
-| `strID` | **string**  |  |
-| `strETag` | **string**  |  |
+| `strType` | **string** |  |
+| `strID` | **string** |  |
+| `strETag` | **string** |  |
 
 
 [[go to top]](#gcontact)
@@ -404,7 +390,6 @@ clients should fetch the latest changes and merge their updates.
 ---
 ### setPrimaryItem
 Set the primary item for the given personFields.
-
 
 ```php
 public GContact::setPrimaryItem(string $strPersonFields, int $iPrimary) : void
@@ -416,8 +401,8 @@ Reset the primary marker for all other items in the same array.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strPersonFields` | **string**  |  |
-| `iPrimary` | **int**  |  |
+| `strPersonFields` | **string** |  |
+| `iPrimary` | **int** |  |
 
 
 **See Also:**

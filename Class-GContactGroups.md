@@ -3,7 +3,7 @@ Full name:     **\SKien\Google\GContactGroups**
 
 ---
 
-### Class to manage the contact groups of a google account.
+**Class to manage the contact groups of a google account.**
 
 This class encapsulates the following Google People API resources:
  - contactGroups
@@ -72,7 +72,6 @@ following methods of the `GClient` instance this object was created with:
 Create an instance and pass the client to use
 for the API requests.
 
-
 ```php
 public GContactGroups::__construct(\SKien\Google\GClient $oClient)
 ```
@@ -82,7 +81,7 @@ public GContactGroups::__construct(\SKien\Google\GClient $oClient)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `oClient` | **\SKien\Google\GClient**  |  |
+| `oClient` | **\SKien\Google\GClient** |  |
 
 
 [[go to top]](#gcontactgroups)
@@ -90,7 +89,6 @@ public GContactGroups::__construct(\SKien\Google\GClient $oClient)
 ---
 ### addContactsToGroup
 Add one or more contacts to the specified group.
-
 
 ```php
 public GContactGroups::addContactsToGroup(string $strGroupResourceName, string[] $aContactResourceNames) : array|false
@@ -102,8 +100,8 @@ public GContactGroups::addContactsToGroup(string $strGroupResourceName, string[]
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strGroupResourceName` | **string**  |  |
-| `aContactResourceNames` | **string[]**  |  |
+| `strGroupResourceName` | **string** |  |
+| `aContactResourceNames` | **string[]** |  |
 
 **Return Type:** *array|false*
 
@@ -118,7 +116,6 @@ public GContactGroups::addContactsToGroup(string $strGroupResourceName, string[]
 ### addGroupFields
 Add groupFields for next request.
 
-
 ```php
 public GContactGroups::addGroupFields(mixed $fields) : void
 
@@ -132,7 +129,7 @@ all groupFields except `GF_CLIENT_DATA` are taken into account.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `fields` | **mixed**  |  |
+| `fields` | **mixed** |  |
 
 
 [[go to top]](#gcontactgroups)
@@ -140,7 +137,6 @@ all groupFields except `GF_CLIENT_DATA` are taken into account.
 ---
 ### createGroup
 Create a new contact group.
-
 
 ```php
 public GContactGroups::createGroup(string $strGroupName) : array|false
@@ -153,7 +149,7 @@ a group with a duplicate name results in a 409 response code.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strGroupName` | **string**  |  |
+| `strGroupName` | **string** |  |
 
 **Return Type:** *array|false*
 
@@ -168,7 +164,6 @@ a group with a duplicate name results in a 409 response code.
 ### deleteGroup
 Delete the contact group specified by the resourceName.
 
-
 ```php
 public GContactGroups::deleteGroup(string $strResourceName, bool $bDeleteContacts = false) : bool
 
@@ -180,8 +175,8 @@ the group to delete will be <b>deleted</b> to!
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strResourceName` | **string**  |  |
-| `bDeleteContacts` | **bool**  | set to true, if all groupmembers should be deleted |
+| `strResourceName` | **string** |  |
+| `bDeleteContacts` | **bool** | set to true, if all groupmembers should be deleted |
 
 **Return Type:** *bool*
 
@@ -196,7 +191,6 @@ true on success, false on error.
 ### getGroup
 Get whole group information.
 
-
 ```php
 public GContactGroups::getGroup(string $strResourceName, int $iMaxMembers) : array|false
 
@@ -207,8 +201,8 @@ public GContactGroups::getGroup(string $strResourceName, int $iMaxMembers) : arr
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strResourceName` | **string**  |  |
-| `iMaxMembers` | **int**  |  |
+| `strResourceName` | **string** |  |
+| `iMaxMembers` | **int** |  |
 
 **Return Type:** *array|false*
 
@@ -224,7 +218,6 @@ public GContactGroups::getGroup(string $strResourceName, int $iMaxMembers) : arr
 ### getGroupResourceName
 Get the resourceName for a named contact group.
 
-
 ```php
 public GContactGroups::getGroupResourceName(string $strGroupName) : string|false
 
@@ -236,7 +229,7 @@ an empty string.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strGroupName` | **string**  |  |
+| `strGroupName` | **string** |  |
 
 **Return Type:** *string|false*
 
@@ -247,7 +240,6 @@ resourceName or false in case of an error
 ---
 ### list
 Get the whole list of the contact groups.
-
 
 ```php
 public GContactGroups::list(string $strGroupType = self::GT_ALL_CONTACT_GROUPS, int $iListType = self::RES_LIST) : array|false
@@ -263,8 +255,8 @@ The content of the result array can be specified with the `$iListType` parameter
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strGroupType` | **string**  | use one of the `self::GT_xxx` constants |
-| `iListType` | **int**  | content of the result array (`self::RES_LIST` or `self::DATA_LIST`) |
+| `strGroupType` | **string** | use one of the `self::GT_xxx` constants |
+| `iListType` | **int** | content of the result array (`self::RES_LIST` or `self::DATA_LIST`) |
 
 **Return Type:** *array|false*
 
@@ -280,7 +272,6 @@ The content of the result array can be specified with the `$iListType` parameter
 ### removeContactsFromGroup
 Remove one or more contacts from the specified group.
 
-
 ```php
 public GContactGroups::removeContactsFromGroup(string $strGroupResourceName, string[] $aContactResourceNames) : array|false
 
@@ -291,8 +282,8 @@ public GContactGroups::removeContactsFromGroup(string $strGroupResourceName, str
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strGroupResourceName` | **string**  |  |
-| `aContactResourceNames` | **string[]**  |  |
+| `strGroupResourceName` | **string** |  |
+| `aContactResourceNames` | **string[]** |  |
 
 **Return Type:** *array|false*
 
@@ -307,7 +298,6 @@ public GContactGroups::removeContactsFromGroup(string $strGroupResourceName, str
 ### setPageSize
 Set the pagesize for reading lists.
 
-
 ```php
 public GContactGroups::setPageSize(int $iPageSize) : void
 
@@ -318,7 +308,7 @@ May be limited to the max. pagesize for the request.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iPageSize` | **int**  |  |
+| `iPageSize` | **int** |  |
 
 
 [[go to top]](#gcontactgroups)
@@ -326,7 +316,6 @@ May be limited to the max. pagesize for the request.
 ---
 ### updateGroup
 Update the groupName for the group specified by the resourceName.
-
 
 ```php
 public GContactGroups::updateGroup(string $strResourceName, string $strGroupName) : array|false
@@ -339,8 +328,8 @@ a group with a duplicate name results in a 409 response code.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strResourceName` | **string**  |  |
-| `strGroupName` | **string**  |  |
+| `strResourceName` | **string** |  |
+| `strGroupName` | **string** |  |
 
 **Return Type:** *array|false*
 
